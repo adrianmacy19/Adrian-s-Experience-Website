@@ -279,7 +279,7 @@
     }
     .stats-band {
       max-width: 1100px; margin: 0 auto; padding: 0 2rem;
-      display: grid; grid-template-columns: repeat(5, 1fr);
+      display: grid; grid-template-columns: repeat(4, 1fr);
     }
     .stat-item {
       padding: 2.5rem 1.5rem; text-align: center;
@@ -684,11 +684,9 @@
     @media (max-width: 960px) {
       .about-grid { grid-template-columns: 1fr; gap: 3rem; }
       .edu-grid   { grid-template-columns: 1fr; }
-      .stats-band { grid-template-columns: repeat(3, 1fr); }
-      .stats-band .stat-item:nth-child(3) { border-right: none; }
-      .stats-band .stat-item:nth-child(4),
-      .stats-band .stat-item:nth-child(5) { border-top: 1px solid var(--border); }
-      .stats-band .stat-item:nth-child(5) { border-right: none; }
+      .stats-band { grid-template-columns: repeat(2, 1fr); }
+      .stats-band .stat-item:nth-child(even) { border-right: none; }
+      .stats-band .stat-item:nth-child(n+3) { border-top: 1px solid var(--border); }
     }
     @media (max-width: 680px) {
       nav { padding: 0 1.25rem; }
@@ -697,8 +695,7 @@
       .hero-stats { gap: 1.75rem; }
       .stats-band { grid-template-columns: 1fr 1fr; }
       .stats-band .stat-item { border-right: none !important; border-bottom: 1px solid var(--border); }
-      .stats-band .stat-item:nth-child(4),
-      .stats-band .stat-item:nth-child(5) { border-top: none; }
+      .stats-band .stat-item:nth-child(n+3) { border-top: none; }
       .stats-band .stat-item:last-child { border-bottom: none; }
       .contact-links { flex-direction: column; align-items: stretch; }
       .testi-headline { font-size: 1.45rem; }
@@ -743,7 +740,7 @@
       <span class="tw-text" id="tw"></span><span class="cursor-bar"></span>
     </div>
     <p class="hero-desc">
-      CPA-backed Strategy Consultant and Product Leader with 5+ years at Capco and Deloitte.
+      CPA-backed Strategy Consultant and Product Leader with 6+ years at Capco and Deloitte.
       Turning complex financial and technical challenges into executive-ready insights and measurable outcomes.
     </p>
     <div class="hero-actions">
@@ -761,7 +758,7 @@
 <div id="stats">
   <div class="stats-band">
     <div class="stat-item reveal">
-      <div class="stat-num"><span class="ctr" data-t="5">0</span>+</div>
+      <div class="stat-num"><span class="ctr" data-t="6">0</span>+</div>
       <div class="stat-lbl">Years of Experience</div>
     </div>
     <div class="stat-item reveal" style="transition-delay:.07s">
@@ -769,14 +766,10 @@
       <div class="stat-lbl">Savings Gap Modeled</div>
     </div>
     <div class="stat-item reveal" style="transition-delay:.14s">
-      <div class="stat-num"><span class="ctr" data-t="4">0</span></div>
-      <div class="stat-lbl">Languages Spoken</div>
-    </div>
-    <div class="stat-item reveal" style="transition-delay:.21s">
       <div class="stat-num"><span class="ctr" data-t="3">0</span>×</div>
       <div class="stat-lbl">Deloitte Silver Dot Award</div>
     </div>
-    <div class="stat-item reveal" style="transition-delay:.28s">
+    <div class="stat-item reveal" style="transition-delay:.21s">
       <div class="stat-num"><span class="ctr" data-t="4">0</span></div>
       <div class="stat-lbl">Tier-1 Financial Industry Clients</div>
     </div>
@@ -813,12 +806,18 @@
           I'm equally at home presenting to a C-suite as I am in a product backlog session or
           reviewing ITGC exceptions. That breadth is rare — and it's what I bring to every engagement.
         </p>
+        <p>
+          I use <strong>Claude, Copilot, and ChatGPT daily</strong> for research, modelling, and writing, and
+          build lightweight internal tools with Claude Code. I'm also proficient in
+          <strong>English, French, Cantonese, and Mandarin</strong>.
+        </p>
         <div class="about-tags">
           <span class="tag tag-lemon">CPA Ontario</span>
           <span class="tag tag-lemon">SAFe Scrum Master</span>
           <span class="tag tag-sky">Strategy Consulting</span>
           <span class="tag tag-sky">Product Management</span>
           <span class="tag tag-sky">Financial Modeling</span>
+          <span class="tag tag-sky">AI-Augmented Workflows</span>
           <span class="tag tag-sage">IT Audit</span>
           <span class="tag tag-sage">Risk Advisory</span>
           <span class="tag tag-sage">Cyber Risk</span>
@@ -872,41 +871,43 @@
           <div class="tl-role-main">Senior Consultant</div>
           <div class="subroles">
             <div class="sr">
-              <div class="sr-ttl">Strategy Consultant — Cost Optimization &amp; Business Transformation · Tier One Bank</div>
+              <div class="sr-ttl">Strategy Lead — Cost Optimization &amp; Business Transformation · Tier One Bank</div>
               <div class="sr-period">February 2026 – Present</div>
               <ul class="bullets">
-                <li>Created and owned a strategic financial forecasting model bridging a <span class="hl">$550M savings gap</span> for Canadian Personal and Business Banking through FY30, integrating target roadmaps and multi-year cost drivers.</li>
-                <li>Evaluated legacy banking workflows to identify high-potential areas for AI integration, developing business cases for automation initiatives to reduce long-term technical debt.</li>
-                <li>Synthesized complex financial datasets into executive-level insights, enabling leadership to prioritize high-impact initiatives and optimize resource allocation across the enterprise.</li>
-                <li>Partnered with cross-functional business segment leaders to translate operational requirements into a unified financial strategy aligned with the bank's long-term transformation roadmap.</li>
+                <li>Owned the end-to-end design of an integrated strategic financial model for Canadian Personal and Business Banking, linking multi-year cost drivers and transformation roadmaps to close a <span class="hl">$550M savings gap</span> through FY30.</li>
+                <li>Led discovery on overdraft write-off costs with Policy, Product, and Collections; mapped the current state and identified cost-reduction opportunities, including account statuses that failed to flag credit risk and collections arrangements that increased loss exposure.</li>
+                <li>Defined the KPIs and built the dashboards and monthly reviews leadership used to track savings against plan and reprioritize initiatives; automated monthly reporting with Copilot agents, saving <span class="hl">~5 hours of team capacity per cycle</span>.</li>
+                <li>Diagnosed branch capacity constraints through frontline walkthroughs and designed a templating strategy for branch communications, freeing up <span class="hl">~5–10 minutes per day per branch FTE</span>.</li>
+                <li>Sized and prioritized automation and AI opportunities in manual, high-rework banking workflows, and built the business cases that moved them to funded investment decisions.</li>
+                <li>Analyzed large financial and operational datasets to surface executive-ready insights that directly shaped resource allocation and initiative prioritization across the enterprise.</li>
               </ul>
             </div>
             <div class="sr">
-              <div class="sr-ttl">Strategy Consultant — Cybersecurity Team · Tier One Insurance Provider</div>
+              <div class="sr-ttl">Strategy Lead — Cybersecurity Team · Tier One Insurance Provider</div>
               <div class="sr-period">November 2025 – January 2026</div>
               <ul class="bullets">
-                <li>Built a sophisticated cyber risk quantification framework using <span class="hl">FAIR methodology and Monte Carlo simulations</span>, translating complex risks into actionable business insights.</li>
-                <li>Synthesized technical model outputs into a high-impact C-suite package, successfully influencing <span class="hl">multi-million dollar strategic investment decisions</span>.</li>
-                <li>Hosted 3-day workshops providing strategic direction on cyber risk quantification; delivered a 6-month future state roadmap bridging current limitations and long-term business objectives.</li>
+                <li>Took on a two-month mandate with no existing playbook: defined the methodology, ran stakeholder workshops, built the model, and delivered a complete recommendation package to the CISO on schedule.</li>
+                <li>Built a risk quantification model from scratch (<span class="hl">FAIR methodology, Monte Carlo simulation</span>) across four attack scenarios, giving leadership a dollar-based view of security investment ROI for the first time.</li>
+                <li>Delivered a <span class="hl">6-month future-state roadmap</span> and a repeatable framework for refreshing scenarios as threats change, so the internal team could own and improve the model after handoff.</li>
               </ul>
             </div>
             <div class="sr">
-              <div class="sr-ttl">Product / Delivery Manager — RTR Fraud Platform · Tier One Payments Provider</div>
+              <div class="sr-ttl">Product and Delivery Lead — Real-Time Rail (RTR) Fraud · Tier One Payments Provider</div>
               <div class="sr-period">February 2025 – October 2025</div>
               <ul class="bullets">
-                <li>Led <span class="hl">two cross-functional Agile squads</span> (UX, Engineering, QA); owned the end-to-end product roadmap, backlog prioritization, and delivery timelines for a high-visibility Real-Time Rails fraud platform.</li>
-                <li>Led the discovery-to-launch lifecycle for <span class="hl">three major product milestones</span> (UAT, industry testing), managing inter-team dependencies and technical trade-offs to ensure on-time delivery.</li>
-                <li>Championed the product vision to senior leadership and the EPMO, using data-backed insights to gain alignment on feature prioritization and risk mitigation strategies.</li>
-                <li>Facilitated rapid feedback loops and retrospectives to iterate on product features, improving squad velocity and ensuring the final build met all PRD requirements.</li>
+                <li>Led <span class="hl">two cross-functional squads (18 people)</span> across Engineering, UX, and QA to ship a real-time fraud platform, owning the roadmap, prioritization, and escalations.</li>
+                <li>Presented data-backed recommendations to senior leadership and the EPMO, securing alignment on feature prioritization and risk trade-offs.</li>
+                <li>Shipped <span class="hl">three major milestones</span> from discovery to launch, including UAT and industry testing, under tight regulatory timelines.</li>
+                <li>Stepped in as acting PM when the Product Manager was pulled away, running squad operations and client communication without disruption.</li>
+                <li>Built operating rhythms (retrospectives, feedback loops, dependency tracking) that improved squad velocity by <span class="hl">~30%</span> and delivery predictability across the program.</li>
               </ul>
             </div>
             <div class="sr">
-              <div class="sr-ttl">Strategy Consultant — Enterprise Protect Division · Tier One Bank</div>
+              <div class="sr-ttl">Strategy Lead — Enterprise Protect Division · Tier One Bank</div>
               <div class="sr-period">August 2024 – January 2025</div>
               <ul class="bullets">
-                <li>Led governance and program management structure for enterprise risk management to address MRA requirements, presenting to Senior Manager, AVP, and VP levels.</li>
-                <li>Led the rollout of new workflow stages within the GRC system, bridging business stakeholders and technical developers to ensure the solution met real-world user needs.</li>
-                <li>Conducted key analysis of thematic issues, red key risk indicators, and high residual risk control exceptions, recommending elevation decisions with business information security officers and VPs.</li>
+                <li>Built an executive dashboard and recurring monitoring framework for key risk indicators and control exceptions, bringing escalation decisions to Senior Managers, AVPs, and VPs.</li>
+                <li>Redesigned the operating model for enterprise risk issue analysis and reporting — procedures, governance structure, and new workflow stages for the issues intake process — to support addressing regulatory (<span class="hl">MRA</span>) requirements.</li>
               </ul>
             </div>
           </div>
@@ -924,29 +925,28 @@
           <div class="tl-role-main">Multiple Roles — Risk Advisory, IT &amp; Specialized Assurance, Internal Audit</div>
           <div class="subroles">
             <div class="sr">
-              <div class="sr-ttl">Senior Consultant — Risk Advisory, IT &amp; Specialized Assurance</div>
+              <div class="sr-ttl">Senior Consultant — Risk Advisory, IT &amp; Specialized Assurance, Internal Audit</div>
               <div class="sr-period">December 2023 – August 2024</div>
               <ul class="bullets">
-                <li>Tested ITGC and ICFR controls at application, database, and server level across Windows, AIX, Linux, Mainframe, AWS, SAP, AS400, and databases including MS SQL, Oracle, DB2, and PostgreSQL.</li>
-                <li>Assessed sufficiency of cybersecurity programs for clients and analyzed the impact of cybersecurity breaches, providing remediation guidance.</li>
-                <li>Spearheaded requests for proposals for future projects, successfully landing <span class="hl">3 new client opportunities</span> for the organization.</li>
+                <li>Led end-to-end engagements for large enterprise clients, owning the analysis, findings, stakeholder communication, and executive recommendations; supervised and reviewed the work of junior staff.</li>
+                <li>Spearheaded <span class="hl">three successful RFP responses</span>, landing new business for the practice through strong client relationships and proposal quality.</li>
               </ul>
             </div>
             <div class="sr">
-              <div class="sr-ttl">Consultant — Risk Advisory, IT &amp; Specialized Assurance</div>
+              <div class="sr-ttl">Consultant — Risk Advisory, IT &amp; Specialized Assurance, Internal Audit</div>
               <div class="sr-period">September 2021 – November 2023</div>
               <ul class="bullets">
-                <li>Effectively identified breaches in compliance and developed and communicated recommendations for deficiencies to improve control effectiveness and governing policies across a wide range of clients.</li>
-                <li>Provided clients with guidance and recommendations to execute data conversions and system implementations successfully.</li>
+                <li>Assessed cybersecurity programs for multiple clients and analyzed the operational impact of security incidents, translating technical risk into business language for executives.</li>
               </ul>
             </div>
             <div class="sr">
               <div class="sr-ttl">Financial Analyst — Controllership</div>
               <div class="sr-period">June 2020 – December 2020</div>
               <ul class="bullets">
-                <li>Performed data analysis on SAP extracts, developed control testing templates in Excel, and completed data flow mapping with MS Visio.</li>
-                <li>Prepared journal entries, financial statements, and reconciliations in accordance with financial reporting standards.</li>
-                <li>Tested and designed controls for user access review, logical access, and segregation of duties.</li>
+                <li>Analyzed SAP data extracts and built Excel analysis templates to improve the reporting and control testing process.</li>
+                <li>Helped upgrade the GRC process by testing internal processes and identifying areas for improvement.</li>
+                <li>Tested and designed controls for key areas to mitigate risk, including user access review, logical access, and segregation of duties.</li>
+                <li>Partnered with teams across the business on compliance projects, identifying issues and opportunities to improve the reporting process.</li>
               </ul>
             </div>
           </div>
@@ -958,14 +958,12 @@
         <div class="tl-dot"></div>
         <div class="tl-card">
           <div class="tl-head">
-            <span class="tl-co">University of Toronto — Faculty of Arts &amp; Science Finance Office</span>
+            <span class="tl-co">University of Toronto St. George — Faculty of Arts &amp; Science Finance Office</span>
             <span class="tl-period">Jan 2019 – Aug 2019</span>
           </div>
           <div class="tl-role-main">Financial Officer Co-op</div>
           <ul class="bullets" style="margin-top:.7rem">
-            <li>Pivotal role in the implementation of the annual budget (<span class="hl">approx. $600M</span>) in SAP; developed budget analysis skills and managed year-end reconciliation processes.</li>
-            <li>Accurately recorded and processed <span class="hl">1,000+ accounting transfers</span>, debit memos, and funding transactions within SAP.</li>
-            <li>Performed first-level audits on financial statements from <span class="hl">over 60 external units</span> and verified records of 650+ employees in HRIS.</li>
+            <li>Supported the rollout of a <span class="hl">~$600M annual budget</span> in SAP, including budget analysis, market comparator analysis for Professional Masters programs, and year-end reconciliations.</li>
           </ul>
         </div>
       </div>
