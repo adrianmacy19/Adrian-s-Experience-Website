@@ -1507,14 +1507,26 @@
   (function() {
     if (typeof THREE === 'undefined') return;
 
+    const SEPARATION = 150, AMOUNTY = 60;
+    const FOV = 60, CAM_Y = 355, CAM_Z = 1220;
+    // Distance from the camera to the farthest row — the row that needs the
+    // most columns to still reach the screen edges.
+    const FAR_DIST = CAM_Z + (AMOUNTY * SEPARATION) / 2;
+
+    // The grid is finite, so on wide screens the far rows run out of columns
+    // before they reach the edge. Size the column count from the viewport.
+    function columnsForViewport() {
+      const aspect = window.innerWidth / window.innerHeight;
+      const halfWidth = Math.tan((FOV / 2) * Math.PI / 180) * FAR_DIST * aspect;
+      return Math.max(40, Math.ceil((halfWidth * 2) / SEPARATION) + 6);
+    }
+
     function createWave(flipped, containerId, sticky) {
-      // AMOUNTX is wide enough that the dot plane still reaches both screen
-      // edges on ultrawide displays, where the far rows subtend less width.
-      const SEPARATION = 150, AMOUNTX = 90, AMOUNTY = 60;
+      let amountX = columnsForViewport();
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 10000);
-      camera.position.set(0, 355, 1220);
+      const camera = new THREE.PerspectiveCamera(FOV, window.innerWidth / window.innerHeight, 1, 10000);
+      camera.position.set(0, CAM_Y, CAM_Z);
 
       const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -1538,23 +1550,27 @@
       const container = document.getElementById(containerId) || document.body;
       if (sticky) container.prepend(wrap); else container.appendChild(wrap);
 
-      const total = AMOUNTX * AMOUNTY;
-      const positions = new Float32Array(total * 3);
-      const colors    = new Float32Array(total * 3);
-
-      for (let ix = 0; ix < AMOUNTX; ix++) {
-        for (let iy = 0; iy < AMOUNTY; iy++) {
-          const i = ix * AMOUNTY + iy;
-          positions[i * 3]     = ix * SEPARATION - (AMOUNTX * SEPARATION) / 2;
-          positions[i * 3 + 1] = 0;
-          positions[i * 3 + 2] = iy * SEPARATION - (AMOUNTY * SEPARATION) / 2;
-          colors[i * 3] = colors[i * 3 + 1] = colors[i * 3 + 2] = 1;
-        }
-      }
-
       const geometry = new THREE.BufferGeometry();
-      geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-      geometry.setAttribute('color',    new THREE.Float32BufferAttribute(colors,    3));
+
+      function buildGrid() {
+        const total = amountX * AMOUNTY;
+        const positions = new Float32Array(total * 3);
+        const colors    = new Float32Array(total * 3);
+
+        for (let ix = 0; ix < amountX; ix++) {
+          for (let iy = 0; iy < AMOUNTY; iy++) {
+            const i = ix * AMOUNTY + iy;
+            positions[i * 3]     = ix * SEPARATION - (amountX * SEPARATION) / 2;
+            positions[i * 3 + 1] = 0;
+            positions[i * 3 + 2] = iy * SEPARATION - (AMOUNTY * SEPARATION) / 2;
+            colors[i * 3] = colors[i * 3 + 1] = colors[i * 3 + 2] = 1;
+          }
+        }
+
+        geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        geometry.setAttribute('color',    new THREE.Float32BufferAttribute(colors,    3));
+      }
+      buildGrid();
 
       const material = new THREE.PointsMaterial({
         size: 7, vertexColors: true,
@@ -1562,14 +1578,14 @@
       });
       scene.add(new THREE.Points(geometry, material));
 
-      const posAttr = geometry.attributes.position;
-      const posArr  = posAttr.array;
       let count = 0;
 
       function animate() {
         requestAnimationFrame(animate);
+        const posAttr = geometry.attributes.position;
+        const posArr  = posAttr.array;
         let i = 0;
-        for (let ix = 0; ix < AMOUNTX; ix++) {
+        for (let ix = 0; ix < amountX; ix++) {
           for (let iy = 0; iy < AMOUNTY; iy++) {
             posArr[i * 3 + 1] =
               Math.sin((ix + count) * 0.3) * 50 +
@@ -1586,6 +1602,9 @@
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const needed = columnsForViewport();
+        if (needed !== amountX) { amountX = needed; buildGrid(); }
       }, { passive: true });
 
       animate();
