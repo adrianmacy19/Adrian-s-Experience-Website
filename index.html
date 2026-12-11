@@ -1514,15 +1514,15 @@
     const FAR_DIST = CAM_Z + (AMOUNTY * SEPARATION) / 2;
 
     // The grid is finite, so on wide screens the far rows run out of columns
-    // before they reach the edge. Size the column count from the viewport.
-    function columnsForViewport() {
-      const aspect = window.innerWidth / window.innerHeight;
+    // before they reach the edge. Size the column count from the aspect ratio,
+    // with headroom so rounding or a late layout shift can't leave a gap.
+    function columnsForAspect(aspect) {
       const halfWidth = Math.tan((FOV / 2) * Math.PI / 180) * FAR_DIST * aspect;
-      return Math.max(40, Math.ceil((halfWidth * 2) / SEPARATION) + 6);
+      return Math.max(40, Math.ceil((halfWidth * 2 * 1.15) / SEPARATION) + 6);
     }
 
     function createWave(flipped, containerId, sticky) {
-      let amountX = columnsForViewport();
+      let amountX = columnsForAspect(window.innerWidth / window.innerHeight);
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(FOV, window.innerWidth / window.innerHeight, 1, 10000);
@@ -1530,7 +1530,6 @@
 
       const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setClearColor(0x000000, 0);
 
       // Sticky + negative margin keeps the canvas pinned through tall sections
@@ -1598,14 +1597,31 @@
         count += 0.1;
       }
 
-      window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
+      // Measure the wrapper itself rather than the window: at first paint the
+      // window numbers can still be off (scrollbar, fonts, DPI), which left a
+      // gap on wide screens until the first resize corrected it.
+      function fitToWrap() {
+        const r = wrap.getBoundingClientRect();
+        const w = Math.max(1, Math.round(r.width));
+        const h = Math.max(1, Math.round(r.height));
 
-        const needed = columnsForViewport();
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(w, h);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+
+        const needed = columnsForAspect(camera.aspect);
         if (needed !== amountX) { amountX = needed; buildGrid(); }
-      }, { passive: true });
+      }
+
+      fitToWrap();
+      // Fires on first layout too, so a late-settling layout self-corrects.
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(fitToWrap).observe(wrap);
+      }
+      window.addEventListener('resize', fitToWrap, { passive: true });
+      window.addEventListener('load', fitToWrap);   // fonts/images settled
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitToWrap);
 
       animate();
     }
