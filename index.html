@@ -1508,7 +1508,9 @@
     if (typeof THREE === 'undefined') return;
 
     function createWave(flipped, containerId, sticky) {
-      const SEPARATION = 150, AMOUNTX = 40, AMOUNTY = 60;
+      // AMOUNTX is wide enough that the dot plane still reaches both screen
+      // edges on ultrawide displays, where the far rows subtend less width.
+      const SEPARATION = 150, AMOUNTX = 90, AMOUNTY = 60;
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 10000);
@@ -1523,7 +1525,11 @@
       // without adding height to them; viewport-tall sections just use absolute.
       const wrap = document.createElement('div');
       wrap.style.cssText =
-        (sticky ? 'position:sticky;top:0;height:100vh;margin-bottom:-100vh;' : 'position:absolute;inset:0;')
+        // the sticky wrap sits in flow, so it must break out of the section's
+        // horizontal padding to reach the screen edges
+        (sticky
+          ? 'position:sticky;top:0;height:100vh;margin-bottom:-100vh;width:100vw;margin-left:calc(50% - 50vw);'
+          : 'position:absolute;inset:0;')
         + 'z-index:0;pointer-events:none;overflow:hidden;'
         + (flipped ? 'transform:scaleY(-1);' : '');
       renderer.domElement.style.cssText = 'pointer-events:none;display:block;';
