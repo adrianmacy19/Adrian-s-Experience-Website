@@ -12,23 +12,23 @@
     /* ── RESET ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* ── DESIGN TOKENS (Spade-inspired) ── */
+    /* ── DESIGN TOKENS (clean fintech-inspired) ── */
     :root {
-      --bg:           #090f05;
-      --bg-1:         #0d1708;
-      --bg-2:         #111f0a;
-      --forest:       #182b10;
-      --forest-2:     #1e3414;
-      --lemon:        #b2eb76;
-      --lemon-dim:    rgba(178,235,118,0.10);
-      --lemon-border: rgba(178,235,118,0.18);
-      --moss:         #3f7308;
-      --sky:          #baebc2;
-      --sage-1:       #f4faed;
-      --sage-2:       #d8e5ca;
-      --sage-3:       #b3c5a0;
-      --sage-4:       #4a5b38;
-      --border:       rgba(178,235,118,0.07);
+      --bg:           #0a0a0d;
+      --bg-1:         #111114;
+      --bg-2:         #151518;
+      --forest:       #141418;
+      --forest-2:     #1b1b20;
+      --lemon:        #4f8cff;
+      --lemon-dim:    rgba(79,140,255,0.12);
+      --lemon-border: rgba(79,140,255,0.28);
+      --moss:         #1d4ed8;
+      --sky:          #93c5fd;
+      --sage-1:       #f5f5f7;
+      --sage-2:       #d4d4d8;
+      --sage-3:       #9a9aa3;
+      --sage-4:       #6b6b74;
+      --border:       rgba(255,255,255,0.08);
       --ease-out:     cubic-bezier(0, 0, .2, 1);
       --ease-io:      cubic-bezier(.4, 0, .2, 1);
       --header-h:     4rem;
@@ -90,7 +90,7 @@
     }
     .nav-links a:hover { color: var(--lemon); }
     .nav-cta {
-      background: var(--lemon); color: #090f05;
+      background: var(--lemon); color: #fff;
       padding: .46rem 1.15rem; border-radius: 100px;
       font-size: .78rem; font-weight: 700; text-decoration: none;
       transition: opacity .2s var(--ease-out), transform .2s var(--ease-out);
@@ -111,17 +111,17 @@
     }
     .hero-orb-1 {
       width: 650px; height: 650px;
-      background: radial-gradient(circle, rgba(178,235,118,.11) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(79,140,255,.11) 0%, transparent 70%);
       top: -120px; left: -80px;
     }
     .hero-orb-2 {
       width: 500px; height: 500px;
-      background: radial-gradient(circle, rgba(63,115,8,.14) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(29,78,216,.14) 0%, transparent 70%);
       bottom: -60px; right: -60px;
     }
     .hero-orb-3 {
       width: 320px; height: 320px;
-      background: radial-gradient(circle, rgba(186,235,194,.07) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(147,197,253,.07) 0%, transparent 70%);
       top: 45%; left: 62%;
     }
     .hero-content {
@@ -207,14 +207,14 @@
       animation: fade-in-up .6s .4s var(--ease-out) both;
     }
     .btn-primary {
-      background: var(--lemon); color: #090f05;
+      background: var(--lemon); color: #fff;
       padding: .8rem 2rem; border-radius: 100px;
       font-size: .88rem; font-weight: 700; text-decoration: none;
       transition: opacity .2s var(--ease-out), transform .2s var(--ease-out), box-shadow .2s var(--ease-out);
     }
     .btn-primary:hover {
       opacity: .9; transform: translateY(-2px);
-      box-shadow: 0 8px 32px rgba(178,235,118,.22);
+      box-shadow: 0 8px 32px rgba(79,140,255,.22);
     }
     .btn-primary:active { transform: translateY(0); }
     .btn-ghost {
@@ -224,7 +224,7 @@
       transition: background .2s var(--ease-out), border-color .2s var(--ease-out), transform .2s var(--ease-out);
     }
     .btn-ghost:hover {
-      background: var(--lemon-dim); border-color: rgba(178,235,118,.35);
+      background: var(--lemon-dim); border-color: rgba(79,140,255,.35);
       transform: translateY(-2px);
     }
     .hero-stats {
@@ -350,15 +350,15 @@
       font-size: .72rem; font-weight: 500; letter-spacing: .02em;
     }
     .tag-lemon {
-      background: rgba(178,235,118,.09); border: 1px solid rgba(178,235,118,.2);
+      background: rgba(79,140,255,.09); border: 1px solid rgba(79,140,255,.2);
       color: var(--lemon);
     }
     .tag-sky {
-      background: rgba(186,235,194,.08); border: 1px solid rgba(186,235,194,.18);
+      background: rgba(147,197,253,.08); border: 1px solid rgba(147,197,253,.18);
       color: var(--sky);
     }
     .tag-sage {
-      background: rgba(178,235,118,.04); border: 1px solid var(--border);
+      background: rgba(79,140,255,.04); border: 1px solid var(--border);
       color: var(--sage-3);
     }
     .hcards { display: flex; flex-direction: column; gap: .9rem; }
@@ -375,15 +375,19 @@
     .hcard p { font-size: .84rem; color: var(--sage-3); line-height: 1.65; font-weight: 300; }
 
     /* ── TIMELINE ── */
+    /* overflow:clip (not hidden) keeps the dot canvas inside the section
+       without creating a scroll container, which would break sticky headers */
+    #experience { position: relative; overflow: clip; }
+    #experience > .sec-inner { position: relative; z-index: 1; }
     .timeline { position: relative; }
     .tl-rail-ghost {
       position: absolute; left: 0; top: 0; bottom: 0; width: 1px;
-      background: rgba(178,235,118,.09);
+      background: rgba(79,140,255,.09);
     }
     .tl-rail {
       position: absolute; left: 0; top: 0; width: 1px; height: 0;
       background: var(--lemon);
-      box-shadow: 0 0 10px rgba(178,235,118,.4);
+      box-shadow: 0 0 10px rgba(79,140,255,.4);
     }
     .tl-item {
       position: relative; padding-left: 2.5rem; margin-bottom: 3rem;
@@ -394,7 +398,7 @@
       width: 11px; height: 11px; border-radius: 50%;
       background: var(--lemon);
       border: 2px solid var(--bg-1);
-      box-shadow: 0 0 0 3px rgba(178,235,118,.2);
+      box-shadow: 0 0 0 3px rgba(79,140,255,.2);
     }
     .tl-card {
       background: var(--forest); border: 1px solid var(--border);
@@ -464,7 +468,7 @@
     .skill-ttl span { display: flex; align-items: center; }
     .stags { display: flex; flex-wrap: wrap; gap: .38rem; }
     .stag {
-      background: rgba(178,235,118,.05); border: 1px solid var(--border);
+      background: rgba(79,140,255,.05); border: 1px solid var(--border);
       color: var(--sage-3);
       padding: .26rem .62rem; border-radius: 5px;
       font-size: .74rem; font-weight: 500;
@@ -472,7 +476,7 @@
       cursor: default;
     }
     .stag:hover {
-      background: rgba(178,235,118,.11); color: var(--lemon);
+      background: rgba(79,140,255,.11); color: var(--lemon);
       border-color: var(--lemon-border);
     }
 
@@ -618,7 +622,7 @@
     }
     .contact-link:hover {
       border-color: var(--lemon-border);
-      background: rgba(178,235,118,.05);
+      background: rgba(79,140,255,.05);
       transform: translateY(-2px);
     }
     .contact-link span { display: flex; align-items: center; color: var(--lemon); flex-shrink: 0; }
@@ -1376,7 +1380,7 @@
 
   // ── READING PROGRESS BAR ──
   const bar = document.createElement('div');
-  bar.style.cssText = 'position:fixed;top:0;left:0;width:0%;height:2px;background:var(--lemon);z-index:200;pointer-events:none;box-shadow:0 0 8px rgba(178,235,118,.55);';
+  bar.style.cssText = 'position:fixed;top:0;left:0;width:0%;height:2px;background:var(--lemon);z-index:200;pointer-events:none;box-shadow:0 0 8px rgba(79,140,255,.55);';
   document.body.prepend(bar);
   window.addEventListener('scroll', () => {
     const h = document.documentElement.scrollHeight - window.innerHeight;
@@ -1503,7 +1507,7 @@
   (function() {
     if (typeof THREE === 'undefined') return;
 
-    function createWave(flipped) {
+    function createWave(flipped, containerId, sticky) {
       const SEPARATION = 150, AMOUNTX = 40, AMOUNTY = 60;
 
       const scene = new THREE.Scene();
@@ -1515,12 +1519,18 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setClearColor(0x000000, 0);
 
+      // Sticky + negative margin keeps the canvas pinned through tall sections
+      // without adding height to them; viewport-tall sections just use absolute.
       const wrap = document.createElement('div');
-      wrap.style.cssText = 'position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;'
+      wrap.style.cssText =
+        (sticky ? 'position:sticky;top:0;height:100vh;margin-bottom:-100vh;' : 'position:absolute;inset:0;')
+        + 'z-index:0;pointer-events:none;overflow:hidden;'
         + (flipped ? 'transform:scaleY(-1);' : '');
       renderer.domElement.style.cssText = 'pointer-events:none;display:block;';
       wrap.appendChild(renderer.domElement);
-      (document.getElementById('hero') || document.body).appendChild(wrap);
+
+      const container = document.getElementById(containerId) || document.body;
+      if (sticky) container.prepend(wrap); else container.appendChild(wrap);
 
       const total = AMOUNTX * AMOUNTY;
       const positions = new Float32Array(total * 3);
@@ -1575,8 +1585,10 @@
       animate();
     }
 
-    createWave(false); // normal — wave rises from bottom
-    createWave(true);  // flipped — mirror wave falls from top
+    createWave(false, 'hero', false); // normal — wave rises from bottom
+    createWave(true,  'hero', false); // flipped — mirror wave falls from top
+    createWave(false, 'experience', true);
+    createWave(true,  'experience', true);
   })();
 
   // ── 3D CARD TILT ──
